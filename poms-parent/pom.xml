@@ -90,6 +90,7 @@
     <spring-data.version>2026.1.0</spring-data.version>
 
     <httpcomponentscore5.version>5.4.4</httpcomponentscore5.version>
+    <httpcomponentsclient5.version>5.6.4</httpcomponentsclient5.version>
 
     <swagger3.version>2.2.55</swagger3.version> <!-- 3.0 is jackson 3? -->
     <swagger3-parser.version>2.1.49</swagger3-parser.version>
@@ -809,9 +810,15 @@
       </dependency>
       <dependency>
         <!-- dependency of kafka-clients -->
-        <groupId>org.yawk.lz4</groupId>
+        <groupId>at.yawk.lz4</groupId>
         <artifactId>lz4-java</artifactId>
-        <version>1.15.0</version>  <!-- resolves CVE-issue -->
+        <version>1.15.0</version>  <!-- resolves CVE-2026-106451 (kafka-clients 4.4.0 brings 1.11.2) -->
+      </dependency>
+      <dependency>
+        <!-- dependency of kafka-clients -->
+        <groupId>org.xerial.snappy</groupId>
+        <artifactId>snappy-java</artifactId>
+        <version>1.1.10.12</version>  <!-- resolves CVE-2026-108106, CVE-2026-93451 (kafka-clients 4.4.0 brings 1.1.10.7) -->
       </dependency>
       <dependency>
         <groupId>software.amazon.msk</groupId>
@@ -953,6 +960,11 @@
         <groupId>org.apache.httpcomponents.core5</groupId>
         <artifactId>httpcore5-h2</artifactId>
         <version>${httpcomponentscore5.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.httpcomponents.client5</groupId>
+        <artifactId>httpclient5</artifactId>
+        <version>${httpcomponentsclient5.version}</version> <!-- CVE-2026-64607 -->
       </dependency>
 
       <dependency>
