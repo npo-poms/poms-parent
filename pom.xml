@@ -4,7 +4,7 @@
 
   <groupId>nl.vpro.poms</groupId>
   <artifactId>poms-bom</artifactId>
-  <version>8.19-SNAPSHOT</version>
+  <version>9.0-SNAPSHOT</version>
   <name>poms-bom</name>
   <packaging>pom</packaging>
 
@@ -14,7 +14,7 @@
 
   <properties>
     <!-- poms shared is expected to receive upgrades on most iterations -->
-    <poms.shared.version>8.19-SNAPSHOT</poms.shared.version>
+    <poms.shared.version>9.0-SNAPSHOT</poms.shared.version>
     <!-- these may not have -->
     <api.client.version>8.16.0</api.client.version>
     <thesaurus.version>8.7.0</thesaurus.version>
