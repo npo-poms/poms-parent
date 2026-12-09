@@ -197,11 +197,6 @@
       </dependency>
       <dependency>
         <groupId>nl.vpro.media</groupId>
-        <artifactId>media-nep</artifactId>
-        <version>8.15.2</version>
-      </dependency>
-      <dependency>
-        <groupId>nl.vpro.media</groupId>
         <artifactId>media-berlijn</artifactId>
         <version>8.13.6</version>
       </dependency>
