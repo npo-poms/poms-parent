@@ -17,7 +17,7 @@
     <poms.shared.version>9.0-SNAPSHOT</poms.shared.version>
     <!-- these may not have -->
     <api.client.version>8.16.0</api.client.version>
-    <thesaurus.version>8.7.0</thesaurus.version>
+    <thesaurus.version>9.0-SNAPSHOT</thesaurus.version>
 
     <!-- these are private artifacts -->
     <poms.shared.backend.version>9.0-SNAPSHOT</poms.shared.backend.version> <!-- at github/npo-poms -->
