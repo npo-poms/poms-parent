@@ -767,6 +767,18 @@
       </dependency>
       <dependency>
         <groupId>org.apache.camel</groupId>
+        <artifactId>camel-core</artifactId>
+        <exclusions>
+          <exclusion>
+            <!-- only for dumping routes as yaml, which we don't use. It still depends on jackson 2 -->
+            <groupId>org.apache.camel</groupId>
+            <artifactId>camel-yaml-io</artifactId>
+          </exclusion>
+        </exclusions>
+        <version>${camel.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel</groupId>
         <artifactId>camel-activemq</artifactId>
         <exclusions>
           <exclusion>
