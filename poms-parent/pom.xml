@@ -3,7 +3,7 @@
   <parent>
     <groupId>nl.vpro.poms</groupId>
     <artifactId>poms-bom</artifactId>
-    <version>8.19-SNAPSHOT</version>
+    <version>9.0-SNAPSHOT</version>
   </parent>
   <artifactId>poms-parent</artifactId>
   <packaging>pom</packaging>
@@ -17,14 +17,14 @@
     <!-- dependency provided by VPRO -->
     <vpro-camel.version>2.1.0</vpro-camel.version>
     <events.version>3.2</events.version>
-    <vpro.shared.version>5.22-SNAPSHOT</vpro.shared.version>
+    <vpro.shared.version>6.0-SNAPSHOT</vpro.shared.version>
 
     <checker.version>4.5.0</checker.version>
     <!-- External Artifacts -->
     <activemq.version>6.4.0</activemq.version> <!-- server is 5.x, this seems to work though; otherwise we get javax.jms stuff in, giving client side errors  -->
     <aspectj.version>1.9.27</aspectj.version>
-    <camel.version>4.18.6</camel.version> <!-- let's limit to even minors (LTS), so 4.20.x for now , 4.20 seems to require spring 7 -->
-    <cxf.version>4.1.9</cxf.version>
+    <camel.version>4.24.0</camel.version> <!-- spring 7 -->
+    <cxf.version>4.2.4</cxf.version>
     <awssdk.version>2.60.2</awssdk.version><!-- version used by camel -->
     <kafka-clients.version>3.9.2</kafka-clients.version><!-- version used by camel -->
     <guava.version>33.8.0-jre</guava.version>
@@ -37,9 +37,9 @@
     <meeuw.utils.version>2.0</meeuw.utils.version>
     <setup.log4j2.version>1.8</setup.log4j2.version>
 
-    <hibernate.version>6.6.59.Final</hibernate.version>
-    <hibernate.search.version>7.2.1.Final</hibernate.search.version>
-    <lucene.version>9.11.1</lucene.version>
+    <hibernate.version>7.4.18.Final</hibernate.version>
+    <hibernate.search.version>8.4.1.Final</hibernate.search.version>
+    <lucene.version>9.12.3</lucene.version>
 
     <hibernate.validator.version>9.1.6.Final</hibernate.validator.version>
 
@@ -50,8 +50,9 @@
     -->
     <!-- linked to hibernate search -->
 
-    <flyway.version>11.20.3</flyway.version> <!-- flyway 12 is jackson3, not ready for that yet -->
+    <flyway.version>13.13.0</flyway.version>
 
+    <jackson3.version>3.3.0</jackson3.version>
     <jackson2.version>2.23.0</jackson2.version>
     <jackson-annotations.version>2.23</jackson-annotations.version>
     <jaxb.version>4.0.9</jaxb.version>
@@ -77,15 +78,15 @@
     <slf4j.version>2.0.20</slf4j.version>
     <log4j2.version>2.26.1</log4j2.version>
 
-    <spring.version>6.2.19</spring.version>
-    <spring-security.version>6.5.11</spring-security.version>
+    <spring.version>7.1.0</spring.version>
+    <spring-security.version>7.2.0</spring-security.version>
 
     <keycloak.version>26.8.2</keycloak.version>
     <keycloak.admin.client.version>26.0.13</keycloak.admin.client.version>
     <testcontainers-keycloak.version>4.4.0</testcontainers-keycloak.version>
 
     <cglib.version>3.3.0</cglib.version>
-    <spring-data.version>2025.0.13</spring-data.version>
+    <spring-data.version>2026.1.0</spring-data.version>
 
     <httpcomponentscore5.version>5.4.4</httpcomponentscore5.version>
 
@@ -150,7 +151,7 @@
             <link>https://javadoc.io/doc/nl.vpro.shared/vpro-shared-elasticsearch-client/${vpro.shared.version}/</link>
             <link>https://javadoc.io/doc/nl.vpro.shared/vpro-shared-configuration/${vpro.shared.version}/</link>
             <link>https://javadoc.io/doc/nl.vpro.shared/vpro-shared-hibernate/${vpro.shared.version}/</link>
-            <link>https://javadoc.io/doc/nl.vpro.shared/vpro-shared-jackson2/${vpro.shared.version}/</link>
+            <link>https://javadoc.io/doc/nl.vpro.shared/vpro-shared-jackson3/${vpro.shared.version}/</link>
             <link>https://javadoc.io/doc/org.meeuw.i18n/i18n-regions-countries/${meeuw.i18n.bom.version}/</link>
 
           </links>
@@ -977,6 +978,13 @@
       </dependency>
 
       <dependency>
+        <groupId>tools.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson3.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+      <dependency>
         <groupId>com.fasterxml.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
         <version>${jackson2.version}</version>
@@ -1118,7 +1126,7 @@
       <dependency>
         <groupId>jakarta.persistence</groupId>
         <artifactId>jakarta.persistence-api</artifactId>
-        <version>3.1.0</version> <!-- 3.2.0 seems to not yet be working with spring  -->
+        <version>3.2.0</version>
       </dependency>
       <dependency>
         <groupId>jakarta.websocket</groupId>
