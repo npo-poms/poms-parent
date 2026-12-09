@@ -767,6 +767,18 @@
       </dependency>
       <dependency>
         <groupId>org.apache.camel</groupId>
+        <artifactId>camel-core</artifactId>
+        <exclusions>
+          <exclusion>
+            <!-- only for dumping routes as yaml, which we don't use. It still depends on jackson 2 -->
+            <groupId>org.apache.camel</groupId>
+            <artifactId>camel-yaml-io</artifactId>
+          </exclusion>
+        </exclusions>
+        <version>${camel.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel</groupId>
         <artifactId>camel-activemq</artifactId>
         <exclusions>
           <exclusion>
@@ -791,9 +803,9 @@
       </dependency>
       <dependency>
         <!-- dependency of kafka-clients -->
-        <groupId>org.lz4</groupId>
+        <groupId>org.yawk.lz4</groupId>
         <artifactId>lz4-java</artifactId>
-        <version>1.8.1</version>  <!-- resolves CVE-issue -->
+        <version>1.15.0</version>  <!-- resolves CVE-issue -->
       </dependency>
       <dependency>
         <groupId>software.amazon.msk</groupId>
